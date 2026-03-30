@@ -1,0 +1,225 @@
+.container {
+  min-height: 100vh;
+  background-color: #FAF8F5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 60rpx 40rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.title {
+  font-family: "Source Han Serif", serif;
+  font-size: 48rpx;
+  color: #4A4A4A;
+  letter-spacing: 8rpx;
+  margin-bottom: 60rpx;
+}
+
+.fish-container {
+  position: relative;
+  width: 400rpx;
+  height: 400rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 80rpx;
+}
+
+.fish-image {
+  width: 320rpx;
+  height: 320rpx;
+  transition: transform 0.15s ease-out;
+  z-index: 2;
+}
+
+.fish-image.fish-animate {
+  transform: scale(0.92);
+}
+
+.fish-glow {
+  position: absolute;
+  width: 360rpx;
+  height: 360rpx;
+  background: radial-gradient(circle, rgba(201, 169, 110, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.merit-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.merit-label {
+  font-family: "PingFang", sans-serif;
+  font-size: 28rpx;
+  color: #8B7355;
+  letter-spacing: 4rpx;
+  margin-bottom: 10rpx;
+}
+
+.merit-count {
+  font-family: "Source Han Serif", serif;
+  font-size: 96rpx;
+  font-weight: 600;
+  color: #4A4A4A;
+  line-height: 1;
+}
+
+.increment-badge {
+  font-family: "PingFang", sans-serif;
+  font-size: 32rpx;
+  color: #C9A96E;
+  margin-bottom: 60rpx;
+  opacity: 0.8;
+}
+
+.floater-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.floater {
+  position: absolute;
+  font-family: "Source Han Serif", serif;
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #C9A96E;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  animation: floaterFade 1.2s ease-out forwards;
+}
+
+@keyframes floaterFade {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-120rpx) scale(1.2);
+  }
+}
+
+.settings-btn {
+  position: absolute;
+  bottom: 60rpx;
+  left: 40rpx;
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(139, 115, 85, 0.08);
+  border-radius: 50%;
+}
+
+.settings-icon {
+  font-size: 40rpx;
+  color: #8B7355;
+}
+
+.reset-btn {
+  position: absolute;
+  bottom: 60rpx;
+  right: 40rpx;
+  padding: 16rpx 32rpx;
+  background-color: rgba(139, 115, 85, 0.08);
+  border-radius: 40rpx;
+}
+
+.reset-text {
+  font-family: "PingFang", sans-serif;
+  font-size: 26rpx;
+  color: #8B7355;
+}
+
+.settings-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+
+.settings-modal.show {
+  display: flex;
+  opacity: 1;
+}
+
+.settings-panel {
+  width: 560rpx;
+  background-color: #FAF8F5;
+  border-radius: 24rpx;
+  padding: 48rpx;
+  box-shadow: 0 8rpx 40rpx rgba(0, 0, 0, 0.1);
+}
+
+.settings-title {
+  font-family: "Source Han Serif", serif;
+  font-size: 36rpx;
+  color: #4A4A4A;
+  text-align: center;
+  margin-bottom: 48rpx;
+  letter-spacing: 4rpx;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 36rpx;
+}
+
+.settings-label {
+  font-family: "PingFang", sans-serif;
+  font-size: 30rpx;
+  color: #4A4A4A;
+}
+
+.increment-selector {
+  display: flex;
+  gap: 16rpx;
+}
+
+.increment-option {
+  padding: 12rpx 24rpx;
+  font-family: "PingFang", sans-serif;
+  font-size: 28rpx;
+  color: #8B7355;
+  background-color: rgba(139, 115, 85, 0.1);
+  border-radius: 16rpx;
+  transition: all 0.15s ease-out;
+}
+
+.increment-option.active {
+  color: #FAF8F5;
+  background-color: #8B7355;
+}
+
+.settings-close {
+  font-family: "PingFang", sans-serif;
+  font-size: 30rpx;
+  color: #8B7355;
+  text-align: center;
+  margin-top: 48rpx;
+  padding: 16rpx;
+  background-color: rgba(139, 115, 85, 0.1);
+  border-radius: 16rpx;
+}

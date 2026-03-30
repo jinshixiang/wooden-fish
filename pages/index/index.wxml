@@ -1,0 +1,84 @@
+<view class="container">
+  <view class="title">木鱼积德</view>
+
+  <view class="fish-container" bindtap="onFishTap">
+    <image
+      class="fish-image {{isAnimating ? 'fish-animate' : ''}}"
+      src="/assets/images/wooden-fish.png"
+      mode="aspectFit"
+    />
+    <view class="fish-glow"></view>
+  </view>
+
+  <view class="merit-display">
+    <text class="merit-label">功德</text>
+    <text class="merit-count">{{meritCount}}</text>
+  </view>
+
+  <view class="increment-badge">+{{incrementValue}}</view>
+
+  <view class="floater-container">
+    <block wx:for="{{floaters}}" wx:key="id">
+      <text
+        class="floater"
+        wx:if="{{item.active}}"
+        style="left: {{item.left}}px; top: {{item.top}}px; animation: floaterFade {{item.duration}}s ease-out forwards;"
+      >+{{item.value}}</text>
+    </block>
+  </view>
+
+  <view class="settings-btn" bindtap="onSettingsTap">
+    <text class="settings-icon">⚙</text>
+  </view>
+
+  <view class="reset-btn" bindtap="onResetTap">
+    <text class="reset-text">重置</text>
+  </view>
+</view>
+
+<view class="settings-modal {{showSettings ? 'show' : ''}}" bindtap="onCloseSettings">
+  <view class="settings-panel" catchtap="stopPropagation">
+    <view class="settings-title">设置</view>
+
+    <view class="settings-row">
+      <text class="settings-label">每次功德</text>
+      <view class="increment-selector">
+        <view
+          class="increment-option {{incrementValue === 1 ? 'active' : ''}}"
+          bindtap="onIncrementChange"
+          data-value="1"
+        >+1</view>
+        <view
+          class="increment-option {{incrementValue === 3 ? 'active' : ''}}"
+          bindtap="onIncrementChange"
+          data-value="3"
+        >+3</view>
+        <view
+          class="increment-option {{incrementValue === 9 ? 'active' : ''}}"
+          bindtap="onIncrementChange"
+          data-value="9"
+        >+9</view>
+      </view>
+    </view>
+
+    <view class="settings-row">
+      <text class="settings-label">音效</text>
+      <switch
+        checked="{{soundEnabled}}"
+        bindchange="onSoundChange"
+        color="#C9A96E"
+      />
+    </view>
+
+    <view class="settings-row">
+      <text class="settings-label">振动</text>
+      <switch
+        checked="{{vibrateEnabled}}"
+        bindchange="onVibrateChange"
+        color="#C9A96E"
+      />
+    </view>
+
+    <view class="settings-close" bindtap="onCloseSettings">关闭</view>
+  </view>
+</view>

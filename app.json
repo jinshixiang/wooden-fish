@@ -1,0 +1,9 @@
+{
+  "pages": ["pages/index/index"],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FAF8F5",
+    "navigationBarTitleText": "木鱼积德",
+    "navigationBarTextStyle": "black"
+  }
+}
